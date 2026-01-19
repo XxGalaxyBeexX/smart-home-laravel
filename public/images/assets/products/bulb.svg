@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(110 88) rotate(90) scale(74)">
+      <stop stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#b4a9ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f26a2a" stop-opacity="0.35"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="110" cy="186" rx="60" ry="16" fill="#000" opacity="0.06"/>
+  <path d="M110 30c38 0 66 28 66 64 0 23-11 40-26 54-9 8-14 16-14 26H84c0-10-5-18-14-26-15-14-26-31-26-54 0-36 28-64 66-64Z" fill="url(#bg)" stroke="#000" stroke-opacity="0.10"/>
+  <path d="M84 174h52" stroke="#171717" stroke-opacity="0.18" stroke-width="8" stroke-linecap="round"/>
+  <path d="M88 188h44" stroke="#171717" stroke-opacity="0.18" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="110" cy="94" r="10" fill="#ffffff" opacity="0.9"/>
+</svg>

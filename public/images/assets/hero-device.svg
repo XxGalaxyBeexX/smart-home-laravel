@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="760" viewBox="0 0 680 760" fill="none">
+  <defs>
+    <linearGradient id="g1" x1="140" y1="120" x2="540" y2="680" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2a2a2a"/>
+      <stop offset="1" stop-color="#0f0f0f"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="250" y1="250" x2="430" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b4a9ff"/>
+      <stop offset="0.55" stop-color="#6d4aff"/>
+      <stop offset="1" stop-color="#f26a2a"/>
+    </linearGradient>
+    <filter id="shadow" x="-20" y="-20" width="720" height="800" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="26" stdDeviation="22" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Soft blob background -->
+  <path d="M110 180c30-70 120-110 230-120 120-12 230 14 280 100 50 86 20 160-10 250-30 90-20 210-100 270-80 60-210 70-310 20-100-50-150-150-160-250-10-100 40-200 70-270Z" fill="#ffffff" opacity="0.55"/>
+
+  <!-- Device (smart hub / speaker) -->
+  <g filter="url(#shadow)">
+    <path d="M190 240c0-34 28-62 62-62h176c34 0 62 28 62 62v330c0 34-28 62-62 62H252c-34 0-62-28-62-62V240Z" fill="url(#g1)"/>
+
+    <!-- Fabric texture hint -->
+    <g opacity="0.22">
+      <path d="M210 310h260" stroke="#ffffff" stroke-width="2"/>
+      <path d="M210 350h260" stroke="#ffffff" stroke-width="2"/>
+      <path d="M210 390h260" stroke="#ffffff" stroke-width="2"/>
+      <path d="M210 430h260" stroke="#ffffff" stroke-width="2"/>
+      <path d="M210 470h260" stroke="#ffffff" stroke-width="2"/>
+      <path d="M210 510h260" stroke="#ffffff" stroke-width="2"/>
+    </g>
+
+    <!-- Top plate -->
+    <path d="M252 178h176c30 0 54 24 54 54v16c0 20-16 36-36 36H234c-20 0-36-16-36-36v-16c0-30 24-54 54-54Z" fill="#1a1a1a"/>
+
+    <!-- Dial ring -->
+    <circle cx="340" cy="245" r="86" fill="url(#g2)" opacity="0.95"/>
+    <circle cx="340" cy="245" r="70" fill="#101010"/>
+    <circle cx="340" cy="245" r="52" fill="#151515"/>
+
+    <!-- Buttons -->
+    <g opacity="0.85">
+      <circle cx="314" cy="232" r="7" fill="#eaeaea"/>
+      <circle cx="366" cy="232" r="7" fill="#eaeaea"/>
+      <circle cx="340" cy="268" r="7" fill="#eaeaea"/>
+    </g>
+
+    <!-- Light logo -->
+    <path d="M308 604c10 12 22 18 32 18s22-6 32-18" stroke="#b4a9ff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+  </g>
+</svg>

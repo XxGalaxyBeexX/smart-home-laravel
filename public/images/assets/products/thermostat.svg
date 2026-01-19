@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220" fill="none">
+  <defs>
+    <linearGradient id="tg" x1="46" y1="50" x2="178" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f7f7fb"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="110" cy="186" rx="62" ry="16" fill="#000" opacity="0.07"/>
+  <rect x="50" y="44" width="120" height="150" rx="34" fill="url(#tg)" stroke="#000" stroke-opacity="0.10"/>
+  <circle cx="110" cy="110" r="44" fill="#171717" opacity="0.92"/>
+  <circle cx="110" cy="110" r="36" fill="#101010"/>
+  <path d="M110 74a36 36 0 1 1 0 72" stroke="#b4a9ff" stroke-width="10" stroke-linecap="round"/>
+  <text x="110" y="120" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="28" fill="#ffffff">22°</text>
+  <text x="110" y="146" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="12" fill="#bdbdbd">AUTO</text>
+</svg>
