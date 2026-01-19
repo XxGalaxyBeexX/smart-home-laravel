@@ -1,26 +1,30 @@
-# 1) Стадия: ставим зависимости composer (vendor)
-FROM composer:2 AS vendor
-WORKDIR /app
-COPY composer.json composer.lock ./
-RUN composer install --no-dev --prefer-dist --no-interaction --no-progress --optimize-autoloader
+FROM php:8.4-cli
 
-# 2) Стадия: запускаем PHP-сервер
-FROM php:8.3-cli
-WORKDIR /app
-
-# Нужные библиотеки (Postgres + zip)
+# Системные зависимости + расширения PHP (zip + pdo_mysql часто нужны Laravel)
 RUN apt-get update && apt-get install -y \
-    libpq-dev libzip-dev unzip \
-  && docker-php-ext-install pdo_pgsql zip \
+    git unzip libzip-dev \
+  && docker-php-ext-install zip pdo pdo_mysql \
   && rm -rf /var/lib/apt/lists/*
 
-COPY --from=vendor /app/vendor /app/vendor
+# Composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /app
+
+# 1) Сначала только composer-файлы
+COPY composer.json composer.lock ./
+
+# 2) Ставим зависимости БЕЗ скриптов (чтобы не требовался artisan)
+RUN composer install \
+  --no-dev --prefer-dist --no-interaction --no-progress \
+  --optimize-autoloader --no-scripts
+
+# 3) Теперь копируем весь проект (включая artisan)
 COPY . .
 
-# Права на папки кэша/логов (Laravel любит ругаться без прав)
-RUN chmod -R 775 storage bootstrap/cache || true
+# Папки Laravel
+RUN mkdir -p storage bootstrap/cache \
+  && chmod -R 775 storage bootstrap/cache
 
-EXPOSE 10000
-
-# Render даёт переменную PORT, на ней и слушаем
-CMD ["sh", "-c", "php -S 0.0.0.0:${PORT:-10000} -t public"]
+# Render даёт переменную PORT, под неё и поднимаем сервер
+CMD sh -c "php artisan package:discover --ansi || true; php -S 0.0.0.0:${PORT:-8080} -t public"
