@@ -28,3 +28,7 @@ RUN mkdir -p storage bootstrap/cache \
 
 # Render даёт переменную PORT, под неё и поднимаем сервер
 CMD sh -c "php artisan package:discover --ansi || true; php -S 0.0.0.0:${PORT:-8080} -t public"
+CMD mkdir -p /app/storage \
+ && touch /app/storage/database.sqlite \
+ && php artisan migrate --force \
+ && php -S 0.0.0.0:${PORT} -t public
